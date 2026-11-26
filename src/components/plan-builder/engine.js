@@ -48,14 +48,14 @@ export function initPlanBuilder(root, opts) {
   };
 
   var CATS = [
-    { id: "social",   name: "Social media",     desc: "Posts, carousels & reels, fully managed", from: "from $750/mo", g: "g1" },
-    { id: "content",  name: "Blogs & email",    desc: "Blog posts and e-newsletters",             from: "$150 per piece", g: "g2" },
-    { id: "video",    name: "Video & photo",    desc: "Shoot days, video ads, premium video & photo", from: "from $300/mo", g: "g3" },
     { id: "ads",      name: "Paid ads",         desc: "Google, social & ChatGPT ads",             from: "from $650/mo", g: "g1" },
-    { id: "seo",      name: "SEO",              desc: "Get found on Google, month after month",   from: "from $300/mo", g: "g2" },
-    { id: "web",      name: "Website",          desc: "Custom-built sites, hosting & care",    from: "builds from $2,000", g: "g3" },
+    { id: "web",      name: "Website",          desc: "Custom-built sites, hosting & care",    from: "builds from $2,000", g: "g2" },
+    { id: "video",    name: "Video & photo",    desc: "Shoot days, video ads, premium video & photo", from: "from $300/mo", g: "g3" },
     { id: "strategy", name: "Strategy & brand", desc: "Planning, check-ins, logos & brand kits",    from: "from $250/mo", g: "g1" },
-    { id: "audits",   name: "Audits",           desc: "Find out where you stand first",           from: "from $500", g: "g2" }
+    { id: "seo",      name: "SEO",              desc: "Get found on Google, month after month",   from: "from $300/mo", g: "g2" },
+    { id: "content",  name: "Blogs & email",    desc: "Blog posts and e-newsletters",             from: "$150 per piece", g: "g3" },
+    { id: "audits",   name: "Audits",           desc: "Find out where you stand first",           from: "from $500", g: "g1" },
+    { id: "social",   name: "Social media",     desc: "Posts, carousels & reels, fully managed", from: "from $750/mo", g: "g2" }
   ];
 
   var PLATFORMS = [["ig","Instagram"],["fb","Facebook"],["li","LinkedIn"],["tt","TikTok"],["x","X"],["yt","YouTube"],["gbp","Google Business"]];
@@ -79,9 +79,8 @@ export function initPlanBuilder(root, opts) {
   }
   function example() {
     var s = blank();
-    s.cats.social = true; s.cats.ads = true; s.cats.strategy = true;
-    s.graphics = 4; s.carousels = 2; s.reels = 2; s.reelMode = "edit";
-    s.adsGoogle = true; s.strategy = "quarterly";
+    s.cats.ads = true; s.cats.seo = true; s.cats.strategy = true;
+    s.adsGoogle = true; s.seo = "basic"; s.strategy = "quarterly";
     return s;
   }
   var S = example();
