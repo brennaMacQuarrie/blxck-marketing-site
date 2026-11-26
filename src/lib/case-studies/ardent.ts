@@ -60,7 +60,7 @@ export const headline: {
   trend?: Trend;
 }[] = [
   { section: "Website", value: "5×", label: "More monthly website visitors than in the site's first six months", from: "about 260 a month", to: "about 1,400 a month", trend: "up" },
-  { section: "Giveaway", value: "2.3×", label: "More website visitors in the Free Roof Giveaway month than the year before", from: "1,544 visitors", to: "3,574 visitors", trend: "up" },
+  { section: "Enquiries", value: "1,700", label: "Calls, forms and emails from the website since launch: about 60 every month" },
   { section: "Meta Ads", value: "2.3×", label: "More clicks from Facebook and Instagram ads on the same budget", from: "2,050", to: "4,638", trend: "up" },
   { section: "Calgary", value: "58%", label: "More Calgary visitors as the brand grew in its second city", from: "2,488 visits", to: "3,923 visits", trend: "up" },
 ];
@@ -73,9 +73,9 @@ export const compare = {
   thenPeriod: "2025",
   nowPeriod: "2026",
   boxes: [
-    { channel: "Website", label: "Website visitors each month in peak season, year over year", delta: "64%", trend: "up", from: "1,036", to: "1,699", detail: "May to September 2026 against the same months of 2025. Still 35% more with the giveaway month left out." },
-    { channel: "Website", label: "Visitors who typed the address in", delta: "59%", trend: "up", from: "2,048", to: "3,259", detail: "Direct visits: no search and no ad link, just the name remembered. May to September. Still 35% more with the giveaway month left out." },
-    { channel: "Giveaway", label: "Website visitors in the Free Roof Giveaway month", delta: "2.3×", trend: "up", from: "1,544", to: "3,574", detail: "All website visitors in August, the giveaway month both years. In 2026 the giveaway was promoted on radio and social, and the busiest week brought 2,041 visits in seven days." },
+    { channel: "Website", label: "Website visitors each month in peak season, year over year", delta: "64%", trend: "up", from: "1,036", to: "1,699", detail: "May to September 2026 against the same months of 2025. Still 35% more with August left out." },
+    { channel: "Website", label: "Visitors who typed the address in", delta: "59%", trend: "up", from: "2,048", to: "3,259", detail: "Direct visits: no search and no ad link, just the name remembered. May to September. Still 35% more with August left out." },
+    { channel: "Calgary", label: "Website visits from Calgary", delta: "58%", trend: "up", from: "2,488", to: "3,923", detail: "January to September 2026 against the same months of 2025, as the brand grew in its second city." },
     { channel: "Meta Ads", label: "Clicks to the website each month", delta: "2.3×", trend: "up", from: "410", to: "928", detail: "Facebook and Instagram, May to September, on the same budget as the year before. Each click now costs 55% less." },
     { channel: "Meta Ads", label: "People who saw the ads", delta: "65%", trend: "up", from: "249K", to: "410K", detail: "Reach on Facebook and Instagram, May to September, for about the same spend." },
     { channel: "Google Ads", label: "What each enquiry costs", delta: "26%", trend: "down", detail: "The Google Ads budget was cut in half in late 2025. Each call, form or email it brings in now costs 26% less. January to September 2026 against the same months of 2025." },
