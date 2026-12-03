@@ -8,9 +8,9 @@ import {
   months,
   siteUsers,
   siteVisits,
-  directVisits,
+  siteContacts,
   headline,
-  compare,
+  averages,
   radio,
   meta,
   jingleUrl,
@@ -27,7 +27,7 @@ import { BeforeAfterSlider } from "@/components/case-study/BeforeAfterSlider";
 
 const title = "Ardent Roof Systems Case Study";
 const description =
-  "How BLXCK took Ardent Roof Systems, an established Edmonton and Calgary roofer, to five times the website audience, Calgary up 58%, and nearly 1,700 calls, forms and emails from the website since launch.";
+  "How BLXCK took Ardent Roof Systems, an established Edmonton and Calgary roofer, to five times the website audience and a steady 58 calls, forms and emails a month from the website.";
 
 /** Keep the page out of search results until it lives on blxckmarketing.com. */
 const onMainDomain = site.url.includes("blxckmarketing.com");
@@ -147,24 +147,24 @@ export default function ArdentCaseStudy() {
         </div>
       </section>
 
-      {/* ---------------- Then vs now ---------------- */}
+      {/* ---------------- An average month ---------------- */}
       <section
-        id="compare"
+        id="averages"
         className="section-accent bg-void py-20 md:py-24"
         style={{ ["--ac" as string]: accent.brand }}
       >
         <div className="mx-auto max-w-6xl px-(--spacing-gutter)">
-          <SectionHeader n={1} label="Then vs now" title="Same roofs. A much bigger audience." />
+          <SectionHeader n={1} label="An average month" title="Steady enquiries. A much bigger audience." lede="Plain monthly averages: the total for the period divided by the number of months in it." />
           <RevealGroup className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {compare.boxes.map((b) => (
+            {averages.map((b) => (
               <RevealItem key={`${b.channel}-${b.label}`} className="h-full">
                 <div className="flex h-full flex-col gap-3 rounded-2xl border border-white/[0.08] bg-ink/70 p-6">
                   <span className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-lo">{b.channel}</span>
                   <span className="text-base font-semibold leading-snug text-hi">{b.label}</span>
                   <span className="flex items-center gap-2 font-heading text-4xl leading-none text-hi tabular-nums">
-                    <TrendMark trend={b.trend} size="lg" />
-                    {b.delta}
-                    <span className="font-body text-sm font-semibold text-mid">{b.trend === "up" ? "more" : "less"}</span>
+                    {b.trend && <TrendMark trend={b.trend} size="lg" />}
+                    {b.value}
+                    <span className="font-body text-sm font-semibold text-mid">a month</span>
                   </span>
                   {b.from && b.to && (
                     <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/[0.1] bg-carbon px-2.5 py-1 text-xs tabular-nums">
@@ -227,13 +227,13 @@ export default function ArdentCaseStudy() {
         style={{ ["--ac" as string]: accent.brand }}
       >
         <div className="mx-auto max-w-6xl px-(--spacing-gutter)">
-          <SectionHeader n={3} label="Results" title="Month by month." lede="June 2024, the first full month of the new site, to September 2026. Every month is shown; nothing is left off." />
+          <SectionHeader n={3} label="Results" title="Month by month." lede="June 2024, the first full month of the new site, to November 2026. Every month is shown; nothing is left off." />
           <RevealGroup className="mt-10 grid gap-8 lg:grid-cols-2">
             <RevealItem>
               <div className="rounded-2xl border border-white/[0.08] bg-ink/70 p-6 md:p-8">
                 <h3 className="text-base font-semibold text-hi">People visiting the website, each month</h3>
                 <p className="mt-1 text-sm text-lo">
-                  About 260 a month in the first six months. About 1,400 a month in 2026.
+                  About 260 a month in the first six months. About 1,300 a month in 2026.
                 </p>
                 <div className="mt-6">
                   <MonthlyBars
@@ -241,8 +241,8 @@ export default function ArdentCaseStudy() {
                     values={siteUsers}
                     max={3800}
                     ticks={[0, 1000, 2000, 3000]}
-                    highlight={[0, 27]}
-                    ariaLabel="People visiting the Ardent Roof Systems website per month, June 2024 to September 2026"
+                    highlight={[0, 29]}
+                    ariaLabel="People visiting the Ardent Roof Systems website per month, June 2024 to November 2026"
                     tooltips={siteUsers.map(
                       (v, i) => `${v.toLocaleString("en-CA")} people · ${siteVisits[i].toLocaleString("en-CA")} visits`,
                     )}
@@ -252,22 +252,19 @@ export default function ArdentCaseStudy() {
             </RevealItem>
             <RevealItem>
               <div className="rounded-2xl border border-white/[0.08] bg-ink/70 p-6 md:p-8">
-                <h3 className="text-base font-semibold text-hi">Visitors who typed the address in, each month</h3>
+                <h3 className="text-base font-semibold text-hi">Calls, forms and emails from the website, each month</h3>
                 <p className="mt-1 text-sm text-lo">
-                  People who typed the address in, with no search or ad link. The August spikes are the yearly Free Roof Giveaway.
+                  About 58 in an average month: 1,738 over 30 months.
                 </p>
                 <div className="mt-6">
                   <MonthlyBars
                     labels={months}
-                    values={directVisits}
-                    max={2100}
-                    ticks={[0, 500, 1000, 1500, 2000]}
-                    highlight={[0, 27]}
-                    ariaLabel="Direct visits to the Ardent Roof Systems website per month, June 2024 to September 2026"
-                    tooltips={directVisits.map(
-                      (v, i) =>
-                        `${v.toLocaleString("en-CA")} direct · ${((v / siteVisits[i]) * 100).toFixed(0)}% of ${siteVisits[i].toLocaleString("en-CA")} visits`,
-                    )}
+                    values={siteContacts}
+                    max={120}
+                    ticks={[0, 30, 60, 90, 120]}
+                    highlight={[0, 29]}
+                    ariaLabel="Calls, forms and emails from the Ardent Roof Systems website per month, June 2024 to November 2026"
+                    tooltips={siteContacts.map((v) => `${v.toLocaleString("en-CA")} calls, forms and emails`)}
                   />
                 </div>
               </div>

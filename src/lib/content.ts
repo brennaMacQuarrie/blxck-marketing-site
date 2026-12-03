@@ -1377,7 +1377,7 @@ export const caseStudies: CaseStudy[] = [
     href: "/ardent-case-study",
     image: "/work/web/ardent.webp",
     blurb:
-      "An established roofer, a much bigger audience: five times the website visitors, Calgary up 58%, and nearly 1,700 calls, forms and emails since launch.",
+      "An established roofer, a much bigger audience: five times the website visitors and a steady 58 calls, forms and emails every month since launch.",
     accent: "gold",
   },
 ];
