@@ -50,6 +50,9 @@ export const metadata: Metadata = {
   },
 };
 
+/** Running total of enquiries, month by month. */
+const contactsToDate = siteContacts.reduce<number[]>((acc, v) => [...acc, (acc.at(-1) ?? 0) + v], []);
+
 /** Section colours follow the same code as service pages. */
 const accent = {
   brand: "var(--color-gold)",
@@ -91,11 +94,11 @@ export default function ArdentCaseStudy() {
           <div className="mt-8 grid items-end gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
             <Reveal fade={false} delay={0.1}>
               <p className="max-w-2xl text-lg leading-relaxed text-mid">
-                Ardent Roof Systems has been installing and repairing roofs across
-                Edmonton and Calgary for years. In 2024 they brought BLXCK in to
-                run their marketing: a refreshed brand, a new website, ads, video,
-                events and, since May 2026, a radio jingle people can&rsquo;t get
-                out of their heads.
+                Ardent Roof Systems is a legacy roofer with deep roots in
+                Edmonton and Calgary. BLXCK runs their marketing: a refreshed
+                brand, a new website, ads, video, event promotion and, since
+                May 2026, a radio jingle people can&rsquo;t get out of their
+                heads.
               </p>
             </Reveal>
             <Reveal fade={false} delay={0.15}>
@@ -154,7 +157,7 @@ export default function ArdentCaseStudy() {
         style={{ ["--ac" as string]: accent.brand }}
       >
         <div className="mx-auto max-w-6xl px-(--spacing-gutter)">
-          <SectionHeader n={1} label="An average month" title="Steady enquiries. A much bigger audience." lede="Plain monthly averages: the total for the period divided by the number of months in it." />
+          <SectionHeader n={1} label="An average month" title="Steady enquiries. A much bigger audience." lede="What the website and ads bring in, in an average month." />
           <RevealGroup className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {averages.map((b) => (
               <RevealItem key={`${b.channel}-${b.label}`} className="h-full">
@@ -204,8 +207,8 @@ export default function ArdentCaseStudy() {
                 d: "Crazy About Roofs: a custom radio jingle, written and produced in-house, on air in Edmonton and Calgary since May 2026 in 15- and 30-second cuts, with special spots for the golf tournaments and the roof giveaway.",
               },
               {
-                t: "Made events the brand owns",
-                d: "Charity golf tournaments in both cities and a Free Roof Giveaway with public voting, each with its own campaign, video and landing pages.",
+                t: "Put their community events in the spotlight",
+                d: "Ardent has run charity golf tournaments and a Free Roof Giveaway for years. We give each one its own campaign, video and landing pages.",
               },
             ].map((m, i) => (
               <RevealItem key={m.t} className="h-full">
@@ -227,13 +230,13 @@ export default function ArdentCaseStudy() {
         style={{ ["--ac" as string]: accent.brand }}
       >
         <div className="mx-auto max-w-6xl px-(--spacing-gutter)">
-          <SectionHeader n={3} label="Results" title="Month by month." lede="June 2024, the first full month of the new site, to November 2026. Every month is shown; nothing is left off." />
+          <SectionHeader n={3} label="Results" title="Up and to the right." lede="June 2024, the first full month of the new site, to November 2026." />
           <RevealGroup className="mt-10 grid gap-8 lg:grid-cols-2">
             <RevealItem>
               <div className="rounded-2xl border border-white/[0.08] bg-ink/70 p-6 md:p-8">
                 <h3 className="text-base font-semibold text-hi">People visiting the website, each month</h3>
                 <p className="mt-1 text-sm text-lo">
-                  About 880 in an average month: more than 26,000 over 30 months.
+                  From about 260 a month at launch to about 1,300 a month in 2026.
                 </p>
                 <div className="mt-6">
                   <MonthlyBars
@@ -252,19 +255,21 @@ export default function ArdentCaseStudy() {
             </RevealItem>
             <RevealItem>
               <div className="rounded-2xl border border-white/[0.08] bg-ink/70 p-6 md:p-8">
-                <h3 className="text-base font-semibold text-hi">Calls, forms and emails from the website, each month</h3>
+                <h3 className="text-base font-semibold text-hi">Calls, forms and emails from the website, running total</h3>
                 <p className="mt-1 text-sm text-lo">
-                  About 58 in an average month: 1,738 over 30 months.
+                  1,738 and counting. About 58 more every month.
                 </p>
                 <div className="mt-6">
                   <MonthlyBars
                     labels={months}
-                    values={siteContacts}
-                    max={120}
-                    ticks={[0, 30, 60, 90, 120]}
-                    highlight={[0, 29]}
-                    ariaLabel="Calls, forms and emails from the Ardent Roof Systems website per month, June 2024 to November 2026"
-                    tooltips={siteContacts.map((v) => `${v.toLocaleString("en-CA")} calls, forms and emails`)}
+                    values={contactsToDate}
+                    max={1800}
+                    ticks={[0, 500, 1000, 1500]}
+                    highlight={[29]}
+                    ariaLabel="Running total of calls, forms and emails from the Ardent Roof Systems website, June 2024 to November 2026"
+                    tooltips={contactsToDate.map(
+                      (v, i) => `${v.toLocaleString("en-CA")} so far · ${siteContacts[i]} this month`,
+                    )}
                   />
                 </div>
               </div>

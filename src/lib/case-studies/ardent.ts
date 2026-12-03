@@ -48,7 +48,7 @@ export const siteContacts = [
   65, 43, 59, 68, 77, 72, 57, 35, 57, 53, 55,
 ];
 
-/** Hero tiles: one plain monthly average per tile. */
+/** Hero tiles: the big totals. The monthly averages sit in the next section, so nothing repeats. */
 export const headline: {
   section: string;
   value: string;
@@ -57,19 +57,21 @@ export const headline: {
   to?: string;
   trend?: Trend;
 }[] = [
-  { section: "Enquiries", value: "58", label: "Calls, forms and emails from the website in an average month" },
-  { section: "Website", value: "883", label: "People visiting the website in an average month" },
-  { section: "Meta Ads", value: "554", label: "Clicks from Facebook and Instagram ads in an average month" },
-  { section: "Since launch", value: "1,738", label: "Calls, forms and emails from the website in 30 months" },
+  { section: "Enquiries", value: "1,738", label: "Calls, forms and emails from the new website. About two every day." },
+  { section: "Growth", value: "5×", label: "The monthly website audience, from launch to 2026", from: "261 a month", to: "1,288 a month", trend: "up" },
+  { section: "Google Ads", value: "1,200+", label: "Enquiries credited to Google Ads" },
+  { section: "Meta Ads", value: "3.1M", label: "Times Ardent's ads were seen on Facebook and Instagram" },
 ];
 
 /**
  * An average month. Every figure is a plain monthly average over the whole
- * engagement: total for the period divided by the number of months in it.
+ * measured period: total for the period divided by the number of months in it.
  * No year-over-year comparisons: BLXCK ran the account in both years and the
  * ad budget changed along the way, so 2025 vs 2026 is not a before/after.
- * Website figures: June 2024 – November 2026 (30 months).
- * Ad figures: November 2024 – November 2026 (25 full months in the warehouse).
+ * Website figures: June 2024 – November 2026 (30 months; GA4 starts with the new site).
+ * Meta figures: November 2024 – November 2026 (25 full months in the warehouse).
+ * Google Ads: account lifetime, June 2024 – November 2026 (1,203 conversions, 30 months).
+ * Keep each detail to one short line.
  */
 export const averages: {
   channel: string;
@@ -80,12 +82,12 @@ export const averages: {
   to?: string;
   detail: string;
 }[] = [
-  { channel: "Website", label: "Calls, forms and emails from the website", value: "58", detail: "1,738 enquiries over 30 months, June 2024 to November 2026." },
-  { channel: "Website", label: "People visiting the website", value: "883", detail: "More than 26,000 visitors over 30 months, June 2024 to November 2026." },
-  { channel: "Website", label: "Visitors who typed the address in", value: "309", detail: "Direct visits: no search and no ad link, just the name remembered. June 2024 to November 2026." },
-  { channel: "Calgary", label: "Website visits from Calgary", value: "260", detail: "Nearly 7,800 visits from Ardent's second city, June 2024 to November 2026." },
-  { channel: "Meta Ads", label: "Clicks to the website from Facebook and Instagram", value: "554", detail: "Nearly 13,900 clicks over 25 months, November 2024 to November 2026, on a small always-on budget." },
-  { channel: "Google Ads", label: "Enquiries from Google Ads", value: "40", detail: "Nearly 1,000 calls, forms and emails credited to Google Ads over 25 months, November 2024 to November 2026." },
+  { channel: "Website", label: "Calls, forms and emails", value: "58", detail: "About two every day." },
+  { channel: "Website", label: "People visiting the website", value: "883", detail: "And about 1,300 a month in 2026." },
+  { channel: "Website", label: "People who came straight to the site", value: "309", detail: "No search, no ad. They knew the name." },
+  { channel: "Calgary", label: "Website visits from Calgary", value: "260", detail: "Ardent's second city." },
+  { channel: "Meta Ads", label: "Clicks from Facebook and Instagram ads", value: "554", detail: "Nearly 14,000 clicks in all." },
+  { channel: "Google Ads", label: "Enquiries from Google Ads", value: "40", detail: "More than 1,200 in all." },
 ];
 
 /** Radio: what we made. No traffic claims; radio's effect can't be separated from the other activity. */
@@ -101,9 +103,9 @@ export const jingleUrl = "https://youtu.be/VtamRfEBqX4";
 /** Brand story video. */
 export const brandVideoUrl = "https://youtu.be/nM_kcDVCEg4";
 
-/** Meta Ads, October 2024 – November 2026. */
+/** Meta Ads, warehouse window October 2024 – November 2026. (Ads also ran June – October 2024; not counted here.) */
 export const meta: { value: string; label: string; note: string; trend?: Trend }[] = [
-  { value: "3.1M", label: "Times Ardent's ads were shown", note: "Facebook and Instagram, October 2024 to November 2026" },
-  { value: "13,900+", label: "Clicks through to the website", note: "October 2024 to November 2026, on a small always-on budget" },
-  { value: "125K", label: "Times the ads were shown in an average month", note: "November 2024 to November 2026" },
+  { value: "3.1M", label: "Times the ads were seen", note: "Facebook and Instagram" },
+  { value: "13,900+", label: "Clicks through to the website", note: "On a small always-on budget" },
+  { value: "125K", label: "Views in an average month", note: "Every month, all year round" },
 ];
