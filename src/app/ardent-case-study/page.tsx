@@ -233,7 +233,7 @@ export default function ArdentCaseStudy() {
               <div className="rounded-2xl border border-white/[0.08] bg-ink/70 p-6 md:p-8">
                 <h3 className="text-base font-semibold text-hi">People visiting the website, each month</h3>
                 <p className="mt-1 text-sm text-lo">
-                  About 260 a month in the first six months. About 1,300 a month in 2026.
+                  About 880 in an average month: more than 26,000 over 30 months.
                 </p>
                 <div className="mt-6">
                   <MonthlyBars
