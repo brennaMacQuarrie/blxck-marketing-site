@@ -198,8 +198,8 @@ export default function ArdentCaseStudy() {
                 d: "A sharper shield logo and brand guide, business cards for the crew, a brand story video, and a new website with a page for every service in Edmonton and Calgary.",
               },
               {
-                t: "Kept the ads always on",
-                d: "Google campaigns for each city and Facebook and Instagram ads, running every month since launch and tuned toward calls and forms, not clicks.",
+                t: "Created captivating ad campaigns",
+                d: "Google Ads for each city plus Facebook and Instagram ads, built to get people calling and filling in forms, not just clicking.",
               },
               {
                 t: "Wrote the jingle",
