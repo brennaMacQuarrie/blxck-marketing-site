@@ -22,7 +22,7 @@ export function makeToken(): string {
 }
 
 export function verifyToken(token: string | undefined): boolean {
-  if (!token) return false;
+  if (!token || !process.env.LEADS_PASSWORD) return false;
   const [expStr, mac] = token.split(".");
   const exp = Number(expStr);
   if (!exp || !mac || Date.now() > exp) return false;
