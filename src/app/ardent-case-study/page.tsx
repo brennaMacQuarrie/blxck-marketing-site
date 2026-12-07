@@ -103,10 +103,10 @@ export default function ArdentCaseStudy() {
             </Reveal>
             <Reveal fade={false} delay={0.15}>
               <div className="flex flex-wrap gap-3 lg:justify-end">
-                <ButtonLink href={jingleUrl} variant="ghost" withArrow>
+                <ButtonLink href={jingleUrl} variant="ghost" withArrow target="_blank" rel="noopener noreferrer">
                   Hear the jingle
                 </ButtonLink>
-                <ButtonLink href={brandVideoUrl} variant="ghost" withArrow>
+                <ButtonLink href={brandVideoUrl} variant="ghost" withArrow target="_blank" rel="noopener noreferrer">
                   Watch the brand story
                 </ButtonLink>
               </div>
@@ -288,7 +288,7 @@ export default function ArdentCaseStudy() {
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeader n={4} label="Radio" title="Crazy About Roofs." lede="A custom jingle, written and produced by BLXCK, on air in Edmonton and Calgary since May 2026." />
             <div className="shrink-0">
-              <ButtonLink href={jingleUrl} variant="ghost" withArrow>
+              <ButtonLink href={jingleUrl} variant="ghost" withArrow target="_blank" rel="noopener noreferrer">
                 Hear the jingle
               </ButtonLink>
             </div>
