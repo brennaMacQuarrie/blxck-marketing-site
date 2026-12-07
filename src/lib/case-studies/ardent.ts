@@ -71,7 +71,6 @@ export const headline: {
  * Website figures: June 2024 – November 2026 (30 months; GA4 starts with the new site).
  * Meta figures: November 2024 – November 2026 (25 full months in the warehouse).
  * Google Ads: account lifetime, June 2024 – November 2026 (1,203 conversions, 30 months).
- * Keep each detail to one short line.
  */
 export const averages: {
   channel: string;
@@ -80,14 +79,13 @@ export const averages: {
   trend?: Trend;
   from?: string;
   to?: string;
-  detail: string;
 }[] = [
-  { channel: "Website", label: "Calls, forms and emails", value: "58", detail: "About two every day." },
-  { channel: "Website", label: "People visiting the website", value: "883", detail: "And about 1,300 a month in 2026." },
-  { channel: "Website", label: "People who came straight to the site", value: "309", detail: "No search, no ad. They knew the name." },
-  { channel: "Calgary", label: "Website visits from Calgary", value: "260", detail: "Ardent's second city." },
-  { channel: "Meta Ads", label: "Clicks from Facebook and Instagram ads", value: "554", detail: "Nearly 14,000 clicks in all." },
-  { channel: "Google Ads", label: "Enquiries from Google Ads", value: "40", detail: "More than 1,200 in all." },
+  { channel: "Website", label: "Calls, forms and emails", value: "58" },
+  { channel: "Website", label: "People visiting the website", value: "883" },
+  { channel: "Website", label: "People who came straight to the site", value: "309" },
+  { channel: "Calgary", label: "Website visits from Calgary", value: "260" },
+  { channel: "Meta Ads", label: "Clicks from Facebook and Instagram ads", value: "554" },
+  { channel: "Google Ads", label: "Enquiries from Google Ads", value: "40" },
 ];
 
 /** Radio: what we made. No traffic claims; radio's effect can't be separated from the other activity. */

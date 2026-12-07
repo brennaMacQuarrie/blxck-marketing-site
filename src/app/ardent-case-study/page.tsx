@@ -176,7 +176,6 @@ export default function ArdentCaseStudy() {
                       <span className="font-semibold text-hi">{b.to}</span>
                     </span>
                   )}
-                  <span className="text-sm leading-relaxed text-mid">{b.detail}</span>
                 </div>
               </RevealItem>
             ))}
