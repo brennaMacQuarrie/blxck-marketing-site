@@ -1,88 +1,39 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Link from "next/link";
 import type { ShopProduct } from "@/lib/shop";
 import { Button } from "@/components/ui/Button";
+import { BuyBox, ProductPhoto } from "./BuyBox";
+import { MAX_QTY, money, setQty, useBag } from "./bag";
 
-const MAX_QTY = 10;
-const money = (cents: number) =>
-  new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" }).format(cents / 100);
-
-/** Bag: Printful variant id → quantity. */
-type Bag = Record<number, number>;
-
-function ProductCard({ product, onAdd }: { product: ShopProduct; onAdd: (variantId: number) => void }) {
-  const [picked, setPicked] = useState<number | null>(null);
-  const variant = product.variants.find((v) => v.id === picked);
-  const prices = product.variants.map((v) => v.cents);
-  const low = Math.min(...prices);
-  const price = variant ? money(variant.cents) : `${low === Math.max(...prices) ? "" : "From "}${money(low)}`;
-
+function ProductCard({ product }: { product: ShopProduct }) {
+  const href = `/shop/${product.slug}`;
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-ink/70">
-      {/* Light backdrop: black garments with a black logo vanish on the dark page. */}
-      <div className="relative aspect-square bg-[radial-gradient(circle_at_50%_40%,#f4f5f7,#bcbebe)]">
-        <Image
-          src={product.image}
-          alt={product.imageAlt}
-          fill
-          priority
+      <Link href={href} className="group block" aria-label={`View the ${product.name}`}>
+        <ProductPhoto
+          product={product}
           sizes="(min-width: 1152px) 540px, (min-width: 768px) 46vw, 92vw"
-          className="object-contain p-4 mix-blend-multiply md:p-6"
+          className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
-      </div>
+      </Link>
       <div className="flex flex-1 flex-col p-6 md:p-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 className="text-2xl text-hi">{product.name}</h2>
-          <p className="text-lg font-semibold tabular-nums text-hi" aria-live="polite">{price}</p>
-        </div>
+        <h2 className="text-2xl text-hi">
+          <Link href={href} className="underline-offset-4 hover:underline">{product.name}</Link>
+        </h2>
         {product.blurb && <p className="mt-3 leading-relaxed text-mid">{product.blurb}</p>}
-        {product.facts.length > 0 && (
-          <ul className="mt-4 space-y-1 text-sm text-lo">
-            {product.facts.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-        )}
-        <fieldset className="mt-6">
-          <legend className="text-sm font-semibold text-hi">Size</legend>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {product.variants.map((v) => (
-              <label key={v.id} className={v.available ? "cursor-pointer" : "cursor-not-allowed"}>
-                <input
-                  type="radio"
-                  name={`size-${product.id}`}
-                  className="peer sr-only"
-                  checked={picked === v.id}
-                  disabled={!v.available}
-                  onChange={() => setPicked(v.id)}
-                />
-                <span className="flex h-11 min-w-11 items-center justify-center rounded-lg border border-white/15 px-3 text-sm font-medium text-hi transition-colors hover:border-white/40 peer-checked:border-hi peer-checked:bg-hi peer-checked:text-void peer-disabled:border-white/5 peer-disabled:text-lo peer-disabled:line-through peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal">
-                  {v.size}
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <div className="mt-auto pt-8">
-          <Button
-            type="button"
-            className="w-full py-3 disabled:cursor-not-allowed disabled:opacity-50"
-            disabled={!variant}
-            onClick={() => variant && onAdd(variant.id)}
-          >
-            {variant ? "Add to bag" : "Choose a size"}
-          </Button>
-        </div>
+        <Link href={href} className="mt-3 w-fit text-sm font-semibold text-hi underline underline-offset-4 hover:text-teal">
+          Details and size chart
+        </Link>
+        <BuyBox product={product} />
       </div>
     </article>
   );
 }
 
 export function ShopFront({ products, shippingCents }: { products: ShopProduct[]; shippingCents: number }) {
-  const [bag, setBag] = useState<Bag>({});
-  const [notice, setNotice] = useState("");
+  const bag = useBag();
   // The floating bag button would cover the bag itself, so hide it there.
   const bagRef = useRef<HTMLElement>(null);
   const [bagInView, setBagInView] = useState(false);
@@ -99,21 +50,6 @@ export function ShopFront({ products, shippingCents }: { products: ShopProduct[]
   const count = lines.reduce((n, l) => n + l.qty, 0);
   const subtotal = lines.reduce((n, l) => n + l.qty * l.variant.cents, 0);
 
-  const setQty = (id: number, qty: number) =>
-    setBag((b) => {
-      const next = { ...b };
-      if (qty <= 0) delete next[id];
-      else next[id] = Math.min(qty, MAX_QTY);
-      return next;
-    });
-
-  const add = (id: number) => {
-    const product = products.find((p) => p.variants.some((v) => v.id === id));
-    const size = product?.variants.find((v) => v.id === id)?.size;
-    setQty(id, (bag[id] ?? 0) + 1);
-    setNotice(`${product?.name}, size ${size}, is in your bag.`);
-  };
-
   const step =
     "flex h-11 w-11 items-center justify-center text-lg text-hi transition-colors hover:bg-white/10 disabled:opacity-40";
 
@@ -121,11 +57,9 @@ export function ShopFront({ products, shippingCents }: { products: ShopProduct[]
     <>
       <div className="grid gap-6 md:grid-cols-2">
         {products.map((p) => (
-          <ProductCard key={p.id} product={p} onAdd={add} />
+          <ProductCard key={p.id} product={p} />
         ))}
       </div>
-
-      <p className="sr-only" role="status">{notice}</p>
 
       {count > 0 && !bagInView && (
         <a
@@ -146,7 +80,7 @@ export function ShopFront({ products, shippingCents }: { products: ShopProduct[]
               {lines.map(({ product, variant, qty }) => (
                 <li key={variant.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
                   <div className="min-w-40 flex-1">
-                    <p className="font-semibold text-hi">{product.name}</p>
+                    <Link href={`/shop/${product.slug}`} className="font-semibold text-hi underline-offset-4 hover:underline">{product.name}</Link>
                     <p className="mt-1 text-sm text-mid">Size {variant.size}</p>
                   </div>
                   <div className="flex items-center overflow-hidden rounded-lg border border-white/15">

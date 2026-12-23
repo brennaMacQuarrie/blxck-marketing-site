@@ -12,6 +12,10 @@ export const shippingCents = 1500;
 export type ShopVariant = { id: number; size: string; cents: number; available: boolean };
 export type ShopProduct = {
   id: number;
+  /** Address of the item's page: /shop/<slug>. */
+  slug: string;
+  /** Printful's id for the blank garment (size charts). */
+  catalogId: number | null;
   name: string;
   blurb: string;
   facts: string[];
@@ -21,9 +25,10 @@ export type ShopProduct = {
 };
 
 /** Our wording for each product, keyed by Printful product id. Others show their Printful name. */
-const copy: Record<number, Pick<ShopProduct, "name" | "blurb" | "facts" | "imageAlt"> & { order: number }> = {
+const copy: Record<number, Pick<ShopProduct, "slug" | "name" | "blurb" | "facts" | "imageAlt"> & { order: number }> = {
   511370462: {
     order: 1,
+    slug: "hoodie",
     name: "BLXCK Hoodie",
     blurb: "Black on black, with the BLXCK outline just above the pocket.",
     facts: ["Unisex, regular fit", "52% cotton, 48% polyester fleece", "Midweight, 8 oz"],
@@ -31,6 +36,7 @@ const copy: Record<number, Pick<ShopProduct, "name" | "blurb" | "facts" | "image
   },
   511690944: {
     order: 2,
+    slug: "tee",
     name: "BLXCK Tee",
     blurb: "Black on black, with a small BLXCK logo at the back of the neck.",
     facts: ["Unisex", "100% ring-spun cotton", "Lightweight, 4.5 oz"],
@@ -41,6 +47,7 @@ const copy: Record<number, Pick<ShopProduct, "name" | "blurb" | "facts" | "image
 type PfVariant = {
   id: number;
   size: string;
+  product?: { product_id: number };
   retail_price: string;
   currency: string;
   synced: boolean;
@@ -72,6 +79,8 @@ export async function getShopProducts(): Promise<ShopProduct[] | null> {
           const c = copy[p.id];
           return {
             id: p.id,
+            slug: c?.slug ?? String(p.id),
+            catalogId: full.sync_variants[0]?.product?.product_id ?? null,
             name: c?.name ?? p.name,
             blurb: c?.blurb ?? "",
             facts: c?.facts ?? [],
@@ -93,6 +102,42 @@ export async function getShopProducts(): Promise<ShopProduct[] | null> {
       .sort((a, b) => (copy[a.id]?.order ?? 99) - (copy[b.id]?.order ?? 99));
   } catch (err) {
     console.error("Shop products unavailable:", err);
+    return null;
+  }
+}
+
+export type SizeChart = { sizes: string[]; rows: { label: string; values: string[] }[] };
+
+type PfSizes = {
+  size_tables?: {
+    type: string;
+    measurements: { type_label: string; values: { size: string; value?: string; min_value?: string; max_value?: string }[] }[];
+  }[];
+};
+
+const chartLabels: Record<string, string> = { Chest: "Fits chest", Length: "Garment length" };
+
+/** Measurements in inches for the sizes we sell, or null if Printful has none. */
+export async function getSizeChart(product: ShopProduct): Promise<SizeChart | null> {
+  if (!product.catalogId) return null;
+  try {
+    const data = await printful<PfSizes>(`/products/${product.catalogId}/sizes?unit=inches`);
+    const table = data.size_tables?.find((t) => t.type === "measure_yourself");
+    if (!table) return null;
+    const sizes = product.variants.map((v) => v.size);
+    return {
+      sizes,
+      rows: table.measurements.map((m) => ({
+        label: chartLabels[m.type_label] ?? m.type_label,
+        values: sizes.map((size) => {
+          const v = m.values.find((x) => x.size === size);
+          if (!v) return "";
+          return v.value?.trim() ?? `${v.min_value?.trim()}–${v.max_value?.trim()}`;
+        }),
+      })),
+    };
+  } catch (err) {
+    console.error("Size chart unavailable:", err);
     return null;
   }
 }
