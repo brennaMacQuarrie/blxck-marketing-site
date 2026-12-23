@@ -43,6 +43,8 @@ const legacy: [string, string][] = [
 ];
 
 const nextConfig: NextConfig = {
+  // Shop product photos.
+  images: { remotePatterns: [new URL("https://files.cdn.printful.com/files/**")] },
   async redirects() {
     return [
       {
