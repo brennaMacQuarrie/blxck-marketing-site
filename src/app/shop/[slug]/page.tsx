@@ -40,10 +40,10 @@ export default async function ProductPage({ params }: Props) {
             <div className="overflow-hidden rounded-2xl border border-white/[0.08]">
               <ProductPhoto product={product} sizes="(min-width: 1152px) 590px, (min-width: 1024px) 50vw, 92vw" />
             </div>
-            {product.art && (
+            {product.closeup && (
               <Image
-                src={product.art.closeup}
-                alt={product.art.closeupAlt}
+                src={product.closeup}
+                alt={`Close-up of the logo on the ${product.name}`}
                 width={1100}
                 height={1100}
                 sizes="(min-width: 1152px) 590px, (min-width: 1024px) 50vw, 92vw"

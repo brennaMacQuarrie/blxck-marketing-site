@@ -21,31 +21,33 @@ export type ShopProduct = {
   facts: string[];
   image: string;
   imageAlt: string;
-  /** Our own cutout and logo close-up. Without them the Printful photo is shown as is. */
-  art?: { cutout: string; closeup: string; closeupAlt: string };
+  /** Logo close-up, shown on hover and on the item page. */
+  closeup?: string;
   variants: ShopVariant[];
 };
 
+type Copy = Pick<ShopProduct, "slug" | "name" | "blurb" | "facts" | "imageAlt"> & {
+  order: number;
+  /** `photo` is the Printful photo the close-up was made from. If the design changes, the close-up is dropped. */
+  closeup?: { src: string; photo: string };
+};
+
+const hoodie = (order: number, slug: string, name: string, imageAlt: string, closeup: Copy["closeup"], fabric = "Cotton and polyester fleece"): Copy => ({
+  order,
+  slug,
+  name,
+  blurb: "The BLXCK logo sits just above the pocket.",
+  facts: ["Unisex, regular fit", fabric, "Midweight, 8 oz"],
+  imageAlt,
+  closeup,
+});
+
 /** Our wording for each product, keyed by Printful product id. Others show their Printful name. */
-const copy: Record<number, Pick<ShopProduct, "slug" | "name" | "blurb" | "facts" | "imageAlt" | "art"> & { order: number }> = {
-  511370462: {
-    order: 1,
-    slug: "hoodie",
-    name: "BLXCK Hoodie",
-    blurb: "The BLXCK outline sits just above the pocket.",
-    facts: ["Unisex, regular fit", "52% cotton, 48% polyester fleece", "Midweight, 8 oz"],
-    imageAlt: "Front of a black hoodie with a tonal BLXCK logo above the pocket",
-    art: { cutout: "/shop/hoodie.webp", closeup: "/shop/hoodie-logo.webp", closeupAlt: "Close-up of the BLXCK logo above the hoodie pocket" },
-  },
-  511690944: {
-    order: 2,
-    slug: "tee",
-    name: "BLXCK Tee",
-    blurb: "A small BLXCK logo sits at the back of the neck.",
-    facts: ["Unisex", "100% ring-spun cotton", "Lightweight, 4.5 oz"],
-    imageAlt: "Back of a black t-shirt with a small tonal BLXCK logo below the collar",
-    art: { cutout: "/shop/tee.webp", closeup: "/shop/tee-logo.webp", closeupAlt: "Close-up of the BLXCK logo below the tee collar" },
-  },
+const copy: Record<number, Copy> = {
+  511370462: hoodie(1, "hoodie", "BLXCK Hoodie", "Black hoodie with a tonal BLXCK logo above the pocket", { src: "/shop/black-logo.webp", photo: "0a8fc78d8b801b7a90d75f14031cfc51" }, "52% cotton, 48% polyester fleece"),
+  513471178: hoodie(2, "heather-hoodie", "Heather BLXCK Hoodie", "Black heather hoodie with a tonal BLXCK logo above the pocket", { src: "/shop/heather-logo.webp", photo: "2db4321c3f946da3d34192a3e3634483" }),
+  513466349: hoodie(3, "blue-hoodie", "Blue BLXCK Hoodie", "Royal blue hoodie with a white BLXCK logo above the pocket", { src: "/shop/blue-logo.webp", photo: "c4366552b101b0207cbb56a43df35954" }),
+  513423014: hoodie(4, "gray-hoodie", "Gray BLXCK Hoodie", "Light gray hoodie with a black BLXCK logo above the pocket", { src: "/shop/gray-logo.webp", photo: "032327577d873c703b1262d1a473f1f3" }),
 };
 
 type PfVariant = {
@@ -90,7 +92,7 @@ export async function getShopProducts(): Promise<ShopProduct[] | null> {
             facts: c?.facts ?? [],
             image: full.sync_product.thumbnail_url,
             imageAlt: c?.imageAlt ?? p.name,
-            art: c?.art,
+            closeup: c?.closeup && full.sync_product.thumbnail_url.includes(c.closeup.photo) ? c.closeup.src : undefined,
             variants: full.sync_variants
               .filter((v) => v.synced && !v.is_ignored && v.currency === "CAD" && Number(v.retail_price) > 0)
               .map((v) => ({

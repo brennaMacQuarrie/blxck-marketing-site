@@ -10,7 +10,7 @@ import { ShopFront } from "@/components/shop/ShopFront";
 /** Preview only: not linked, not in the sitemap, and hidden from search until launch. */
 export const metadata: Metadata = {
   title: "BLXCK Apparel",
-  description: "Hoodies and tees from BLXCK Marketing.",
+  description: "Hoodies from BLXCK Marketing.",
   robots: { index: false, follow: false },
 };
 
