@@ -33,7 +33,7 @@ async function stripe<T>(path: string, body?: URLSearchParams): Promise<T> {
     body,
   });
   const data = await res.json();
-  if (!res.ok) throw new Error(`Stripe ${res.status}: ${data?.error?.code ?? data?.error?.type}`);
+  if (!res.ok) throw new Error(`Stripe ${res.status} (${data?.error?.param ?? data?.error?.type}): ${data?.error?.message}`);
   return data as T;
 }
 

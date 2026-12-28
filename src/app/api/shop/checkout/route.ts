@@ -6,6 +6,12 @@ const MAX_QTY = 10;
 
 const bad = (error: string, status = 400) => Response.json({ error }, { status });
 
+/** The address the shopper is on. Behind Vercel, request.url can be http, which Stripe refuses for live payments. */
+function origin(request: Request) {
+  const host = request.headers.get("host") ?? new URL(request.url).host;
+  return `${host.startsWith("localhost") ? "http" : "https"}://${host}`;
+}
+
 /** Takes the bag and delivery address, returns the Stripe payment page. Prices are never read from the browser. */
 export async function POST(request: Request) {
   const data = await request.json().catch(() => null);
@@ -26,7 +32,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await createCheckout(new Map(items), { ...to, province, postal }, new URL(request.url).origin);
+    const result = await createCheckout(new Map(items), { ...to, province, postal }, origin(request));
     if ("url" in result) return Response.json(result);
     return result.error === "stock"
       ? bad("Something in your bag just sold out. Please refresh the page and try again.", 409)
