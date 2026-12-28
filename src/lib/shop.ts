@@ -21,26 +21,30 @@ export type ShopProduct = {
   facts: string[];
   image: string;
   imageAlt: string;
+  /** Our own cutout and logo close-up. Without them the Printful photo is shown as is. */
+  art?: { cutout: string; closeup: string; closeupAlt: string };
   variants: ShopVariant[];
 };
 
 /** Our wording for each product, keyed by Printful product id. Others show their Printful name. */
-const copy: Record<number, Pick<ShopProduct, "slug" | "name" | "blurb" | "facts" | "imageAlt"> & { order: number }> = {
+const copy: Record<number, Pick<ShopProduct, "slug" | "name" | "blurb" | "facts" | "imageAlt" | "art"> & { order: number }> = {
   511370462: {
     order: 1,
     slug: "hoodie",
     name: "BLXCK Hoodie",
-    blurb: "Black on black, with the BLXCK outline just above the pocket.",
+    blurb: "The BLXCK outline sits just above the pocket.",
     facts: ["Unisex, regular fit", "52% cotton, 48% polyester fleece", "Midweight, 8 oz"],
     imageAlt: "Front of a black hoodie with a tonal BLXCK logo above the pocket",
+    art: { cutout: "/shop/hoodie.webp", closeup: "/shop/hoodie-logo.webp", closeupAlt: "Close-up of the BLXCK logo above the hoodie pocket" },
   },
   511690944: {
     order: 2,
     slug: "tee",
     name: "BLXCK Tee",
-    blurb: "Black on black, with a small BLXCK logo at the back of the neck.",
+    blurb: "A small BLXCK logo sits at the back of the neck.",
     facts: ["Unisex", "100% ring-spun cotton", "Lightweight, 4.5 oz"],
     imageAlt: "Back of a black t-shirt with a small tonal BLXCK logo below the collar",
+    art: { cutout: "/shop/tee.webp", closeup: "/shop/tee-logo.webp", closeupAlt: "Close-up of the BLXCK logo below the tee collar" },
   },
 };
 
@@ -86,6 +90,7 @@ export async function getShopProducts(): Promise<ShopProduct[] | null> {
             facts: c?.facts ?? [],
             image: full.sync_product.thumbnail_url,
             imageAlt: c?.imageAlt ?? p.name,
+            art: c?.art,
             variants: full.sync_variants
               .filter((v) => v.synced && !v.is_ignored && v.currency === "CAD" && Number(v.retail_price) > 0)
               .map((v) => ({

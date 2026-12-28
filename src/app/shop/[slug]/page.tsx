@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -16,7 +17,7 @@ async function find(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await find(params);
   return {
-    title: product?.name ?? "Shop",
+    title: product?.name ?? "BLXCK Apparel",
     description: product?.blurb,
     robots: { index: false, follow: false },
   };
@@ -35,8 +36,20 @@ export default async function ProductPage({ params }: Props) {
         </Link>
 
         <div className="mt-6 grid items-start gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
-          <div className="overflow-hidden rounded-2xl border border-white/[0.08]">
-            <ProductPhoto product={product} sizes="(min-width: 1152px) 590px, (min-width: 1024px) 50vw, 92vw" />
+          <div className="grid gap-4">
+            <div className="overflow-hidden rounded-2xl border border-white/[0.08]">
+              <ProductPhoto product={product} sizes="(min-width: 1152px) 590px, (min-width: 1024px) 50vw, 92vw" />
+            </div>
+            {product.art && (
+              <Image
+                src={product.art.closeup}
+                alt={product.art.closeupAlt}
+                width={1100}
+                height={1100}
+                sizes="(min-width: 1152px) 590px, (min-width: 1024px) 50vw, 92vw"
+                className="h-auto w-full rounded-2xl border border-white/[0.08]"
+              />
+            )}
           </div>
           <div>
             <h1 className="text-[clamp(2.2rem,5vw,3.6rem)] leading-none text-hi">{product.name}</h1>

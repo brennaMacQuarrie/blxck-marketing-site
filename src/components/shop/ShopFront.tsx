@@ -10,12 +10,12 @@ import { MAX_QTY, money, setQty, useBag } from "./bag";
 function ProductCard({ product }: { product: ShopProduct }) {
   const href = `/shop/${product.slug}`;
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-ink/70">
-      <Link href={href} className="group block" aria-label={`View the ${product.name}`}>
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-ink/70 transition-colors hover:border-white/25">
+      <Link href={href} className="group block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal" aria-label={`View the ${product.name}`}>
         <ProductPhoto
           product={product}
           sizes="(min-width: 1152px) 540px, (min-width: 768px) 46vw, 92vw"
-          className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          zoom
         />
       </Link>
       <div className="flex flex-1 flex-col p-6 md:p-8">

@@ -7,18 +7,40 @@ import type { ShopProduct } from "@/lib/shop";
 import { Button } from "@/components/ui/Button";
 import { addOne, money } from "./bag";
 
-/** Light backdrop: black garments with a black logo vanish on the dark page. */
-export function ProductPhoto({ product, sizes, className = "" }: { product: ShopProduct; sizes: string; className?: string }) {
+/**
+ * Garment on the galaxy. With `zoom`, hovering or focusing the parent `group`
+ * fades in the logo close-up. Items without our own art keep a light backdrop,
+ * because black garments vanish on the dark page.
+ */
+export function ProductPhoto({ product, sizes, zoom = false }: { product: ShopProduct; sizes: string; zoom?: boolean }) {
+  const { art } = product;
+  if (!art) {
+    return (
+      <div className="relative aspect-square overflow-hidden bg-[radial-gradient(circle_at_50%_40%,#f4f5f7,#bcbebe)]">
+        <Image src={product.image} alt={product.imageAlt} fill priority sizes={sizes} className="object-contain p-4 mix-blend-multiply md:p-6" />
+      </div>
+    );
+  }
   return (
-    <div className="relative aspect-square overflow-hidden bg-[radial-gradient(circle_at_50%_40%,#f4f5f7,#bcbebe)]">
+    <div className="relative aspect-square overflow-hidden bg-void">
+      <Image src="/shop/galaxy.webp" alt="" fill priority sizes={sizes} className="object-cover object-[50%_45%]" />
       <Image
-        src={product.image}
+        src={art.cutout}
         alt={product.imageAlt}
         fill
         priority
         sizes={sizes}
-        className={`object-contain p-4 mix-blend-multiply md:p-6 ${className}`}
+        className="object-contain p-5 drop-shadow-[0_0_14px_rgba(159,216,255,0.65)] md:p-7"
       />
+      {zoom && (
+        <Image
+          src={art.closeup}
+          alt=""
+          fill
+          sizes={sizes}
+          className="scale-105 object-cover opacity-0 transition duration-500 ease-out group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+        />
+      )}
     </div>
   );
 }

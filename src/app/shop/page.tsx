@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { connection } from "next/server";
 import { getShopProducts, shippingCents } from "@/lib/shop";
 import { site } from "@/lib/site";
@@ -8,8 +9,8 @@ import { ShopFront } from "@/components/shop/ShopFront";
 
 /** Preview only: not linked, not in the sitemap, and hidden from search until launch. */
 export const metadata: Metadata = {
-  title: "Shop",
-  description: "BLXCK hoodies and tees, printed to order and shipped across Canada.",
+  title: "BLXCK Apparel",
+  description: "Hoodies and tees from BLXCK Marketing.",
   robots: { index: false, follow: false },
 };
 
@@ -27,14 +28,17 @@ export default async function ShopPage() {
         />
         <div className="relative z-10 mx-auto w-full max-w-6xl px-(--spacing-gutter)">
           <Reveal fade={false}>
-            <h1 className="font-heading text-[clamp(2.6rem,8vw,6rem)] font-normal leading-[0.98] tracking-[-0.01em] text-hi">
-              Shop.
+            <h1>
+              <Image
+                src="/shop/blxck-apparel.webp"
+                alt="BLXCK Apparel"
+                width={1600}
+                height={500}
+                priority
+                sizes="(min-width: 768px) 672px, 92vw"
+                className="-ml-[min(3.8%,1.6rem)] h-auto w-full max-w-2xl"
+              />
             </h1>
-          </Reveal>
-          <Reveal fade={false} delay={0.05}>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mid">
-              Black on black. Printed to order and shipped across Canada.
-            </p>
           </Reveal>
         </div>
       </section>
