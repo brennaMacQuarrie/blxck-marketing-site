@@ -53,7 +53,7 @@ export async function createCheckout(bag: Map<number, number>, to: Address, orig
 
   const form = new URLSearchParams({
     mode: "payment",
-    "payment_method_types[0]": "card",
+    "allowed_payment_method_types[0]": "card",
     customer_email: to.email,
     success_url: `${origin}/shop/thank-you?order={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/shop#bag`,
