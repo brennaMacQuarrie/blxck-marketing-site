@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { connection } from "next/server";
 import { getShopProducts, shippingCents } from "@/lib/shop";
 import { site } from "@/lib/site";
@@ -28,16 +27,8 @@ export default async function ShopPage() {
         />
         <div className="relative z-10 mx-auto w-full max-w-6xl px-(--spacing-gutter)">
           <Reveal fade={false}>
-            <h1>
-              <Image
-                src="/shop/blxck-apparel.webp"
-                alt="BLXCK Apparel"
-                width={1600}
-                height={500}
-                priority
-                sizes="(min-width: 768px) 672px, 92vw"
-                className="-ml-[min(3.8%,1.6rem)] h-auto w-full max-w-2xl"
-              />
+            <h1 className="font-heading text-[clamp(2.6rem,8vw,6rem)] font-normal leading-[0.98] tracking-[-0.01em] text-hi">
+              BLXCK Apparel
             </h1>
           </Reveal>
         </div>
