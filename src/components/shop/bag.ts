@@ -42,10 +42,7 @@ function subscribe(fn: () => void) {
 
 export const useBag = () => useSyncExternalStore(subscribe, read, () => empty);
 
-export function setQty(id: number, qty: number) {
-  const next = { ...read() };
-  if (qty <= 0) delete next[id];
-  else next[id] = Math.min(qty, MAX_QTY);
+function save(next: Bag) {
   current = next;
   try {
     localStorage.setItem(KEY, JSON.stringify(next));
@@ -54,6 +51,15 @@ export function setQty(id: number, qty: number) {
   }
   listeners.forEach((fn) => fn());
 }
+
+export function setQty(id: number, qty: number) {
+  const next = { ...read() };
+  if (qty <= 0) delete next[id];
+  else next[id] = Math.min(qty, MAX_QTY);
+  save(next);
+}
+
+export const clearBag = () => save({});
 
 export const addOne = (id: number) => setQty(id, (read()[id] ?? 0) + 1);
 

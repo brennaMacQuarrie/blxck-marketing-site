@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { ShopProduct } from "@/lib/shop";
-import { Button } from "@/components/ui/Button";
 import { BuyBox, ProductPhoto } from "./BuyBox";
+import { Checkout } from "./Checkout";
 import { MAX_QTY, money, setQty, useBag } from "./bag";
 
 function ProductCard({ product }: { product: ShopProduct }) {
@@ -45,7 +45,7 @@ export function ShopFront({ products, shippingCents }: { products: ShopProduct[]
   }, []);
 
   const lines = products.flatMap((product) =>
-    product.variants.filter((v) => bag[v.id]).map((variant) => ({ product, variant, qty: bag[variant.id] })),
+    product.variants.filter((v) => v.available && bag[v.id]).map((variant) => ({ product, variant, qty: bag[variant.id] })),
   );
   const count = lines.reduce((n, l) => n + l.qty, 0);
   const subtotal = lines.reduce((n, l) => n + l.qty * l.variant.cents, 0);
@@ -75,7 +75,7 @@ export function ShopFront({ products, shippingCents }: { products: ShopProduct[]
         {lines.length === 0 ? (
           <p className="mt-4 text-mid">Nothing in here yet. Pick a size above to get started.</p>
         ) : (
-          <div className="mt-8 grid items-start gap-6 lg:grid-cols-[1fr_22rem]">
+          <div className="mt-8 grid items-start gap-6 lg:grid-cols-[1fr_24rem]">
             <ul className="divide-y divide-white/[0.08] rounded-2xl border border-white/[0.08] bg-ink/70 px-6">
               {lines.map(({ product, variant, qty }) => (
                 <li key={variant.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
@@ -96,17 +96,11 @@ export function ShopFront({ products, shippingCents }: { products: ShopProduct[]
                 </li>
               ))}
             </ul>
-            <div className="rounded-2xl border border-white/[0.08] bg-ink/70 p-6">
-              <dl className="space-y-3 text-sm tabular-nums">
-                <div className="flex justify-between text-mid"><dt>Subtotal</dt><dd>{money(subtotal)}</dd></div>
-                <div className="flex justify-between text-mid"><dt>Shipping in Canada</dt><dd>{money(shippingCents)}</dd></div>
-                <div className="flex justify-between border-t border-white/[0.08] pt-3 text-base font-semibold text-hi"><dt>Total before tax</dt><dd>{money(subtotal + shippingCents)}</dd></div>
-              </dl>
-              <Button type="button" disabled className="mt-6 w-full cursor-not-allowed py-3 opacity-50">
-                Checkout
-              </Button>
-              <p className="mt-3 text-center text-sm text-lo">Checkout is off in this preview.</p>
-            </div>
+            <Checkout
+              items={Object.fromEntries(lines.map((l) => [l.variant.id, l.qty]))}
+              subtotal={subtotal}
+              shippingCents={shippingCents}
+            />
           </div>
         )}
       </section>

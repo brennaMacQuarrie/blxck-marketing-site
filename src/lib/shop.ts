@@ -61,11 +61,15 @@ type PfVariant = {
 };
 type PfProduct = { id: number; name: string; thumbnail_url: string; is_ignored: boolean };
 
-async function printful<T>(path: string): Promise<T> {
+export function printfulHeaders() {
   const token = process.env.PRINTFUL_TOKEN?.trim();
   if (!token) throw new Error("PRINTFUL_TOKEN is not set");
+  return { Authorization: `Bearer ${token}`, "X-PF-Store-Id": STORE_ID };
+}
+
+async function printful<T>(path: string): Promise<T> {
   const res = await fetch(`${API}${path}`, {
-    headers: { Authorization: `Bearer ${token}`, "X-PF-Store-Id": STORE_ID },
+    headers: printfulHeaders(),
     next: { revalidate: 600 },
   });
   if (!res.ok) throw new Error(`Printful ${path} returned ${res.status}`);
