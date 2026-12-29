@@ -39,6 +39,7 @@ export function initPlanBuilder(root, opts) {
     ecom: 5000, ecomBlock: 500,                   // per extra 25 products
     // website add-ons, estimated at the $100/hr development rate
     addBooking: 1000, addPortal: 1500, addLms: 2500, addMotion: 800, addApi: 800,
+    emailSetup: 800,                              // one-time, with or without a website project
     hosting: { none: 0, domain: 25, advanced: 150, email: 300 },   // domain = $300/yr shown as monthly equivalent
     hourNonCode: 75, hourCode: 100,
     strategy: { none: 0, quarterly: 250, monthly: 400 },
@@ -69,7 +70,7 @@ export function initPlanBuilder(root, opts) {
       adsGoogle: false, adsSocial: false, adsChatGPT: false, adSpend: 1500, staticAds: 0, videoAds: 0,
       seo: "none", gbp: true, contentAuto: false,
       webProject: "none", refreshPages: 1, buildPages: 8, extraProducts: 0,
-      addBooking: false, addPortal: false, addLms: false, addMotion: false, apiCount: 0,
+      addBooking: false, addPortal: false, addLms: false, addMotion: false, apiCount: 0, emailSetup: false,
       hosting: "none",
       strategy: "none", checkin: "monthly", consultHours: 0,
       logo: false, brandKit: "none", brandStory: false,
@@ -262,6 +263,7 @@ export function initPlanBuilder(root, opts) {
         if (S.addMotion) add(ow, "Custom animations & interactions", P.addMotion);
         if (S.apiCount) add(ow, plural(S.apiCount, "API integration"), S.apiCount * P.addApi);
       }
+      if (S.emailSetup) add(ow, "Email marketing setup", P.emailSetup);
       if (!ow.items.length) once.pop();
 
       var gw = grp(monthly, "Website");
@@ -444,6 +446,8 @@ export function initPlanBuilder(root, opts) {
         row("Learning platform", "Sell and host courses with lessons and progress tracking. $2,500.", sw("addLms", "Learning platform"), { iff: "webAny" }) +
         row("Custom animations & interactions", "Scroll effects, interactive elements, motion that makes the site feel alive. $800.", sw("addMotion", "Custom animations and interactions"), { iff: "webAny" }) +
         row("API integrations", "Connect your CRM, email platform, inventory or other tools. $800 each.", stepper("apiCount", "API integrations", 0, 10), { iff: "webAny" }) +
+        sub("Email marketing (one-time)") +
+        row("Email Marketing Setup", "We set up your email marketing so it\'s ready to send. $800.", sw("emailSetup", "Email Marketing Setup")) +
         sub("Hosting") +
         cards("hosting", [
           { v: "none", t: "None" },
