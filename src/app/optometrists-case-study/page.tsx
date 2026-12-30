@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { caseStudyLd, ldJson } from "@/lib/seo";
+import { caseStudyLd, caseStudySeo, ldJson } from "@/lib/seo";
 import { projects } from "@/lib/content";
 import {
   months,
@@ -23,9 +23,7 @@ import { MonthlyBars } from "@/components/case-study/MonthlyBars";
 import { TrendMark } from "@/components/case-study/TrendMark";
 import { BeforeAfterSlider } from "@/components/case-study/BeforeAfterSlider";
 
-const title = "Optometrists' Clinic Case Study";
-const description =
-  "How BLXCK rebuilt The Optometrists' Clinic website and nearly doubled patient contacts from Google Ads on 60% less ad spend.";
+const { title, description } = caseStudySeo.optometrists;
 
 /** Keep the page out of search results until it lives on blxckmarketing.com. */
 const onMainDomain = site.url.includes("blxckmarketing.com");

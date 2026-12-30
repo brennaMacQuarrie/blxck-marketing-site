@@ -76,6 +76,20 @@ export const serviceSeo: Record<string, { title: string; description: string }> 
   },
 };
 
+/** Case study titles and descriptions, shared by the pages and /llms.txt. */
+export const caseStudySeo = {
+  ardent: {
+    title: "Ardent Roof Systems Case Study",
+    description:
+      "How BLXCK took Ardent Roof Systems, an established Edmonton and Calgary roofer, to five times the website audience and a steady 58 calls, forms and emails a month from the website.",
+  },
+  optometrists: {
+    title: "Optometrists' Clinic Case Study",
+    description:
+      "How BLXCK rebuilt The Optometrists' Clinic website and nearly doubled patient contacts from Google Ads on 60% less ad spend.",
+  },
+};
+
 const org = {
   "@type": "ProfessionalService",
   "@id": `${baseUrl}/#organization`,

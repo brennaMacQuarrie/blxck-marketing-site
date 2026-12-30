@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { caseStudyLd, ldJson } from "@/lib/seo";
+import { caseStudyLd, caseStudySeo, ldJson } from "@/lib/seo";
 import { projects } from "@/lib/content";
 import {
   months,
@@ -25,9 +25,7 @@ import { MonthlyBars } from "@/components/case-study/MonthlyBars";
 import { TrendMark } from "@/components/case-study/TrendMark";
 import { BeforeAfterSlider } from "@/components/case-study/BeforeAfterSlider";
 
-const title = "Ardent Roof Systems Case Study";
-const description =
-  "How BLXCK took Ardent Roof Systems, an established Edmonton and Calgary roofer, to five times the website audience and a steady 58 calls, forms and emails a month from the website.";
+const { title, description } = caseStudySeo.ardent;
 
 /** Keep the page out of search results until it lives on blxckmarketing.com. */
 const onMainDomain = site.url.includes("blxckmarketing.com");
