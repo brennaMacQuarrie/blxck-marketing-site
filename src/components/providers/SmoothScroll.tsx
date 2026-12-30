@@ -105,5 +105,22 @@ export default function SmoothScroll({
     return () => cancelAnimationFrame(id);
   }, [pathname]);
 
+  // A link to the page you're already on doesn't navigate, so scroll to the
+  // top instead of doing nothing (e.g. "Start a project" on /contact).
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!link || link.hash || link.hasAttribute("download")) return;
+      if (link.target && link.target !== "_self") return;
+      const here = window.location;
+      if (link.origin !== here.origin || link.pathname !== here.pathname || link.search !== here.search) return;
+      if (activeLenis) activeLenis.scrollTo(0, { force: true });
+      else window.scrollTo(0, 0);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   return <>{children}</>;
 }
